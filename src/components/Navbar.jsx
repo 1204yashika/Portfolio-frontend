@@ -1,83 +1,120 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const links = ['About', 'Skills', 'Experience', 'Projects', 'Education', 'Contact'];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState('');
+  const progressRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    ['hero', ...links.map((l) => l.toLowerCase())].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      io.disconnect();
+    };
   }, []);
+
+  const openTerminal = () => {
+    setMenuOpen(false);
+    window.dispatchEvent(new Event('open-terminal'));
+  };
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-[#0a0a14]/90 backdrop-blur-md shadow-lg shadow-black/30 border-b border-white/5' : 'bg-transparent'
+      className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || menuOpen ? 'border-b border-line bg-ink/80 backdrop-blur-md' : 'bg-transparent'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#hero" className="text-lg font-bold bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
-          YA
+      <div ref={progressRef} className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-lime" />
+
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="#hero" className="font-display text-xl font-semibold tracking-tight text-paper">
+          ya<span className="text-lime">.</span>
         </a>
 
-        {/* Desktop nav */}
-        <ul className="hidden md:flex gap-8">
-          {links.map((link) => (
-            <li key={link}>
-              <a
-                href={`#${link.toLowerCase()}`}
-                className="text-sm text-gray-400 hover:text-violet-400 transition-colors duration-200"
-              >
-                {link}
-              </a>
-            </li>
-          ))}
+        <ul className="hidden gap-1 md:flex">
+          {links.map((link, i) => {
+            const id = link.toLowerCase();
+            const isActive = active === id;
+            return (
+              <li key={link}>
+                <a
+                  href={`#${id}`}
+                  className={`relative rounded-full px-3 py-1.5 font-mono text-xs transition-colors ${
+                    isActive ? 'text-ink' : 'text-muted hover:text-paper'
+                  }`}
+                >
+                  <span
+                    className={`absolute inset-0 -z-10 rounded-full bg-lime transition-all duration-300 ${
+                      isActive ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
+                    }`}
+                  />
+                  <span className={isActive ? 'text-ink/60' : 'text-dim'}>0{i + 1} </span>
+                  {id}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
-        <a
-          href="/resume.pdf"
-          download="Yashika_Agrawal_Resume.pdf"
-          className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-violet-600 hover:bg-violet-500 text-white transition-colors duration-200"
+        <button
+          type="button"
+          onClick={openTerminal}
+          className="hidden items-center gap-2 rounded-full border border-line px-4 py-1.5 font-mono text-xs text-muted transition-colors hover:border-lime/60 hover:text-lime md:inline-flex"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          Resume
-        </a>
+          <span className="text-lime">&gt;_</span> terminal
+          <kbd className="rounded border border-line px-1 text-[10px] text-dim">/</kbd>
+        </button>
 
-        {/* Mobile hamburger */}
-        <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden text-gray-400">
-          <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            {menuOpen
-              ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />}
-          </svg>
+        <button
+          type="button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          className="font-mono text-xs text-paper md:hidden"
+        >
+          {menuOpen ? 'close' : 'menu'}
         </button>
       </div>
 
-      {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-[#0d0d1f]/95 border-t border-white/5 px-6 py-4 flex flex-col gap-4">
-          {links.map((link) => (
+        <div className="flex flex-col gap-1 border-t border-line px-6 pb-6 pt-2 md:hidden">
+          {links.map((link, i) => (
             <a
               key={link}
               href={`#${link.toLowerCase()}`}
               onClick={() => setMenuOpen(false)}
-              className="text-gray-400 hover:text-violet-400 transition-colors"
+              className="flex items-baseline gap-3 py-2 font-display text-3xl font-medium text-paper hover:text-lime"
             >
+              <span className="font-mono text-xs text-lime">0{i + 1}</span>
               {link}
             </a>
           ))}
-          <a
-            href="/resume.pdf"
-            download="Yashika_Agrawal_Resume.pdf"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-violet-600 hover:bg-violet-500 text-white w-fit transition-colors"
-          >
-            Download Resume
-          </a>
+          <div className="mt-4 flex gap-3">
+            <button type="button" onClick={openTerminal} className="rounded-full border border-line px-4 py-2 font-mono text-xs text-muted">
+              &gt;_ terminal
+            </button>
+            <a href="/resume.pdf" download="Yashika_Agrawal_Resume.pdf" className="rounded-full bg-lime px-4 py-2 font-mono text-xs text-ink">
+              resume ↓
+            </a>
+          </div>
         </div>
       )}
     </nav>

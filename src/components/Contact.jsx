@@ -1,65 +1,96 @@
+import { useState, useSyncExternalStore } from 'react';
 import { personal } from '../data/resume';
+import Reveal from './Reveal';
+import Magnetic from './Magnetic';
+
+const fmt = new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' });
+const subscribe = (cb) => {
+  const id = setInterval(cb, 15000);
+  return () => clearInterval(id);
+};
+const useIndiaTime = () => useSyncExternalStore(subscribe, () => fmt.format(new Date()), () => '');
 
 export default function Contact() {
+  const [copied, setCopied] = useState(false);
+  const time = useIndiaTime();
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(personal.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${personal.email}`;
+    }
+  };
+
   return (
-    <section id="contact" className="py-24 px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="relative bg-gradient-to-br from-violet-900/30 to-cyan-900/20 border border-white/10 rounded-3xl p-10 md:p-16 text-center overflow-hidden">
-          {/* Glow */}
-          <div className="absolute inset-0 -z-10">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-violet-600/10 rounded-full blur-3xl" />
-          </div>
+    <section id="contact" className="relative overflow-hidden px-6 py-28 md:py-40">
+      <div className="mx-auto max-w-6xl">
+        <Reveal className="mb-8 flex items-center gap-4 font-mono text-xs text-muted">
+          <span className="text-lime">06</span>
+          <span className="h-px w-10 bg-line" />
+          <span>contact</span>
+        </Reveal>
 
-          <p className="text-violet-400 text-sm font-medium tracking-widest uppercase mb-3">Get In Touch</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Let's Build Something Great</h2>
-          <p className="text-gray-400 max-w-xl mx-auto mb-10 leading-relaxed">
-            I'm currently open to new opportunities. Whether you have a role in mind, want to collaborate on a project, or just want to say hello — I'd love to hear from you.
-          </p>
+        <Reveal as="h2" className="mb-14 font-display text-[clamp(3rem,9vw,7.5rem)] font-semibold leading-[0.9] tracking-[-0.04em]">
+          Have a role in mind?
+          <br />
+          <span className="text-outline">Let's talk.</span>
+        </Reveal>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
-            <a
-              href={`mailto:${personal.email}`}
-              className="px-8 py-3 rounded-xl font-medium bg-violet-600 hover:bg-violet-500 text-white transition-all duration-200 hover:shadow-lg hover:shadow-violet-500/25 inline-flex items-center gap-2 justify-center"
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
+        <Reveal delay={150}>
+          <button
+            type="button"
+            onClick={copy}
+            data-cursor
+            className="group flex w-full flex-col items-start gap-3 border-y border-line py-8 text-left md:flex-row md:items-center md:justify-between"
+          >
+            <span className="break-all font-display text-2xl font-medium tracking-tight text-paper transition-colors group-hover:text-lime sm:text-4xl md:text-5xl">
               {personal.email}
-            </a>
-            <a
-              href="/resume.pdf"
-              download="Yashika_Agrawal_Resume.pdf"
-              className="px-8 py-3 rounded-xl font-medium border border-violet-500/40 text-violet-300 hover:bg-violet-500/10 transition-all duration-200 inline-flex items-center gap-2 justify-center"
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              Download Resume
-            </a>
+            </span>
+            <span className={`shrink-0 font-mono text-xs transition-colors ${copied ? 'text-lime' : 'text-muted'}`} aria-live="polite">
+              {copied ? '✓ copied to clipboard' : 'click to copy ⧉'}
+            </span>
+          </button>
+        </Reveal>
+
+        <Reveal delay={250} className="mt-10 flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-wrap items-center gap-3">
+            <Magnetic>
+              <a
+                href={`mailto:${personal.email}`}
+                className="inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 font-medium text-ink transition-shadow hover:shadow-[0_0_40px_-6px_var(--color-lime)]"
+              >
+                Send an email ↗
+              </a>
+            </Magnetic>
+            {[
+              ['LinkedIn ↗', personal.linkedin],
+              ['GitHub ↗', personal.github],
+            ].map(([label, href]) => (
+              <Magnetic key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex rounded-full border border-line px-6 py-3.5 font-medium text-paper transition-colors hover:border-paper/40"
+                >
+                  {label}
+                </a>
+              </Magnetic>
+            ))}
           </div>
 
-          <div className="flex gap-6 justify-center text-sm text-gray-500">
-            <span>{personal.phone}</span>
-            <span>·</span>
-            <a
-              href={personal.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-violet-400 transition-colors"
-            >
-              LinkedIn
-            </a>
-            <span>·</span>
-            <a
-              href={personal.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-violet-400 transition-colors"
-            >
-              GitHub
-            </a>
+          <div className="font-mono text-xs leading-relaxed text-muted md:text-right">
+            <div>{personal.phone}</div>
+            {time && (
+              <div>
+                <span className="text-lime">●</span> {time} in India right now
+              </div>
+            )}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

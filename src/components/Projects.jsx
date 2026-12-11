@@ -1,96 +1,121 @@
+import { useRef } from 'react';
 import { projects } from '../data/resume';
+import { highlight } from '../lib/highlight';
+import { prefersReducedMotion } from '../lib/hooks';
+import SectionHeading from './SectionHeading';
+import Reveal from './Reveal';
 
-const typeColors = {
-  'Company Project': 'bg-violet-500/10 border-violet-500/20 text-violet-400',
-  'Full Stack': 'bg-cyan-500/10 border-cyan-500/20 text-cyan-400',
-  'Frontend': 'bg-blue-500/10 border-blue-500/20 text-blue-400',
-  'Personal Project': 'bg-pink-500/10 border-pink-500/20 text-pink-400',
-};
+function TiltCard({ className = '', children }) {
+  const ref = useRef(null);
 
-const accentGradients = [
-  'from-violet-500 to-transparent',
-  'from-cyan-500 to-transparent',
-  'from-blue-500 to-transparent',
-  'from-pink-500 to-transparent',
-];
+  const onMove = (e) => {
+    const el = ref.current;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--mx', `${px * 100}%`);
+    el.style.setProperty('--my', `${py * 100}%`);
+    if (!prefersReducedMotion()) {
+      el.style.transform = `perspective(1000px) rotateX(${(0.5 - py) * 5}deg) rotateY(${(px - 0.5) * 7}deg)`;
+    }
+  };
+  const onLeave = () => {
+    ref.current.style.transform = '';
+  };
+
+  return (
+    <div
+      ref={ref}
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+      className={`group relative overflow-hidden rounded-2xl border border-line bg-ink-2 transition-[transform,border-color] duration-300 ease-out hover:border-lime/40 ${className}`}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{ background: 'radial-gradient(500px circle at var(--mx) var(--my), rgb(212 255 63 / 0.09), transparent 45%)' }}
+      />
+      {children}
+    </div>
+  );
+}
+
+const ExtLink = ({ href, children }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="relative z-10 rounded-full border border-line px-3 py-1 font-mono text-xs text-muted transition-colors hover:border-lime hover:bg-lime hover:text-ink"
+  >
+    {children}
+  </a>
+);
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-24 px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <p className="text-violet-400 text-sm font-medium tracking-widest uppercase mb-3">What I've Built</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-white">Projects</h2>
-        </div>
+    <section id="projects" className="px-6 py-28 md:py-36">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading index="04" label="selected work" title="Things I've built, at work and on my own." />
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {projects.map((project, index) => (
-            <div
-              key={project.title}
-              className="group relative bg-white/[0.03] border border-white/10 rounded-2xl p-6 hover:border-violet-500/40 transition-all duration-300 hover:bg-white/[0.05] flex flex-col"
-            >
-              {/* Top accent line */}
-              <div className={`absolute top-0 left-6 right-6 h-px bg-gradient-to-r ${accentGradients[index % accentGradients.length]}`} />
+        <div className="grid gap-5 md:grid-cols-2">
+          {projects.map((p, i) => {
+            const featured = i === 0;
+            return (
+              <Reveal key={p.title} delay={(i % 2) * 120} className={featured ? 'md:col-span-2' : ''}>
+                <TiltCard className="h-full">
+                  <div className={`relative flex h-full flex-col p-7 ${featured ? 'md:p-10' : ''}`}>
+                    <div className="mb-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+                      <div className="flex items-center gap-3 whitespace-nowrap font-mono text-xs">
+                        <span className="text-lime">{String(i + 1).padStart(2, '0')}</span>
+                        <span className="text-dim">/</span>
+                        <span className="text-muted">{p.type.toLowerCase()}</span>
+                      </div>
+                      <div className="flex gap-2">
+                        {p.liveUrl && (
+                          <ExtLink href={p.liveUrl}>
+                            <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-lime align-middle" />
+                            live ↗
+                          </ExtLink>
+                        )}
+                        {p.githubUrl && <ExtLink href={p.githubUrl}>code ↗</ExtLink>}
+                        {p.type === 'Company Project' && (
+                          <span className="whitespace-nowrap font-mono text-xs text-dim">private · in production</span>
+                        )}
+                      </div>
+                    </div>
 
-              {/* Header row */}
-              <div className="flex items-start justify-between gap-3 mb-4">
-                <span className={`text-xs px-2.5 py-1 rounded-full border ${typeColors[project.type] || 'bg-white/5 border-white/10 text-gray-400'}`}>
-                  {project.type}
-                </span>
-                <div className="flex items-center gap-2">
-                  {project.liveUrl && project.liveUrl !== '#' && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs text-emerald-400 hover:text-emerald-300 transition-colors border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 rounded-full"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      Live
-                    </a>
-                  )}
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-white transition-colors border border-white/10 bg-white/5 px-2.5 py-1 rounded-full"
-                    >
-                      <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
-                        <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
-                      </svg>
-                      GitHub
-                    </a>
-                  )}
-                </div>
-              </div>
+                    <div className={`flex-1 ${featured ? 'grid gap-8 md:grid-cols-[1fr_1.2fr] md:gap-14' : ''}`}>
+                      <div>
+                        <h3
+                          className={`font-display font-semibold tracking-tight text-paper transition-colors group-hover:text-lime ${
+                            featured ? 'text-4xl md:text-5xl' : 'text-3xl'
+                          }`}
+                        >
+                          {p.title}
+                        </h3>
+                        <p className="mt-3 font-mono text-xs text-muted">{p.description}</p>
+                      </div>
 
-              <h3 className="text-lg font-bold text-white mb-1 group-hover:text-violet-300 transition-colors">
-                {project.title}
-              </h3>
-              <p className="text-xs text-gray-500 mb-4">{project.description}</p>
+                      <ul className={`space-y-3 ${featured ? '' : 'mt-6'}`}>
+                        {p.bullets.map((b, j) => (
+                          <li key={j} className="flex gap-3 leading-relaxed text-paper/70">
+                            <span className="mt-[0.6em] h-px w-3 shrink-0 bg-lime" />
+                            <span>{highlight(b)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
 
-              <ul className="space-y-2 mb-5 flex-1">
-                {project.bullets.map((bullet, i) => (
-                  <li key={i} className="flex gap-2 text-gray-400 text-sm leading-relaxed">
-                    <span className="text-violet-400 shrink-0 mt-0.5">▸</span>
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex flex-wrap gap-1.5 mt-auto">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-xs px-2.5 py-1 rounded-full bg-white/5 text-gray-400 border border-white/10"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
+                    <div className="mt-8 flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-5 font-mono text-xs text-dim">
+                      {p.tags.map((t) => (
+                        <span key={t}>{t}</span>
+                      ))}
+                    </div>
+                  </div>
+                </TiltCard>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

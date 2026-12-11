@@ -1,113 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#0a0a14;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#0f0f24;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#e2e8f0;stop-opacity:1" />
-    </linearGradient>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="40" result="blur"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-    </filter>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="13" cy="13" r="1.1" fill="#eceae4" fill-opacity="0.13"/>
+    </pattern>
+    <radialGradient id="vignette" cx="35%" cy="45%" r="75%">
+      <stop offset="0%" stop-color="#0b0b0a" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0b0b0a" stop-opacity="1"/>
+    </radialGradient>
   </defs>
 
-  <!-- Background -->
-  <rect width="1200" height="630" fill="url(#bg)" />
+  <!-- Background + dot grid, like the hero -->
+  <rect width="1200" height="630" fill="#0b0b0a"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <rect width="1200" height="630" fill="url(#vignette)"/>
 
-  <!-- Ambient glow blobs -->
-  <circle cx="200" cy="200" r="250" fill="#7c3aed" opacity="0.08" filter="url(#glow)" />
-  <circle cx="1050" cy="450" r="200" fill="#06b6d4" opacity="0.07" filter="url(#glow)" />
-
-  <!-- Grid lines -->
-  <g opacity="0.04" stroke="#ffffff" stroke-width="1">
-    <line x1="0" y1="105" x2="1200" y2="105"/>
-    <line x1="0" y1="210" x2="1200" y2="210"/>
-    <line x1="0" y1="315" x2="1200" y2="315"/>
-    <line x1="0" y1="420" x2="1200" y2="420"/>
-    <line x1="0" y1="525" x2="1200" y2="525"/>
-    <line x1="150" y1="0" x2="150" y2="630"/>
-    <line x1="300" y1="0" x2="300" y2="630"/>
-    <line x1="450" y1="0" x2="450" y2="630"/>
-    <line x1="600" y1="0" x2="600" y2="630"/>
-    <line x1="750" y1="0" x2="750" y2="630"/>
-    <line x1="900" y1="0" x2="900" y2="630"/>
-    <line x1="1050" y1="0" x2="1050" y2="630"/>
-  </g>
-
-  <!-- Top accent bar -->
-  <rect x="80" y="80" width="120" height="4" rx="2" fill="url(#accent)" />
-
-  <!-- Available badge -->
-  <rect x="80" y="108" width="180" height="28" rx="14" fill="#7c3aed" opacity="0.15"/>
-  <rect x="80" y="108" width="180" height="28" rx="14" fill="none" stroke="#7c3aed" stroke-width="1" opacity="0.4"/>
-  <circle cx="102" cy="122" r="5" fill="#22c55e"/>
-  <text x="115" y="127" font-family="system-ui, sans-serif" font-size="13" fill="#a78bfa" letter-spacing="0.5">Available for hire</text>
+  <!-- Status -->
+  <circle cx="86" cy="94" r="5" fill="#d4ff3f"/>
+  <text x="102" y="99" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" fill="#8b8a84">open to new roles · based in India</text>
 
   <!-- Name -->
-  <text x="80" y="230" font-family="system-ui, sans-serif" font-size="72" font-weight="700" fill="url(#nameGrad)" letter-spacing="-2">Yashika Agrawal</text>
+  <text x="76" y="250" font-family="Space Grotesk, system-ui, sans-serif" font-size="132" font-weight="600" letter-spacing="-5" fill="#eceae4">Yashika</text>
+  <text x="76" y="362" font-family="Space Grotesk, system-ui, sans-serif" font-size="132" font-weight="600" letter-spacing="-5" fill="none" stroke="#eceae4" stroke-opacity="0.55" stroke-width="1.5">Agrawal</text>
 
-  <!-- Title -->
-  <text x="80" y="290" font-family="system-ui, sans-serif" font-size="32" font-weight="500" fill="url(#accent)" letter-spacing="0.5">Software Developer</text>
+  <!-- Tagline -->
+  <text x="80" y="438" font-family="Space Grotesk, system-ui, sans-serif" font-size="32" fill="#eceae4">software developer who <tspan fill="#d4ff3f">builds AI agents.</tspan></text>
 
-  <!-- Divider -->
-  <rect x="80" y="318" width="1040" height="1" fill="#ffffff" opacity="0.08"/>
+  <!-- URL -->
+  <text x="80" y="560" font-family="JetBrains Mono, ui-monospace, monospace" font-size="17" fill="#5c5b56">portfolio-frontend-three-inky.vercel.app</text>
 
-  <!-- Stats row -->
-  <text x="80" y="370" font-family="system-ui, sans-serif" font-size="38" font-weight="700" fill="#7c3aed">3</text>
-  <text x="80" y="395" font-family="system-ui, sans-serif" font-size="14" fill="#94a3b8">Years Exp.</text>
+  <!-- Mini terminal -->
+  <g transform="translate(728 150)">
+    <rect width="400" height="300" rx="14" fill="#131311" stroke="#eceae4" stroke-opacity="0.12"/>
+    <line x1="0" y1="44" x2="400" y2="44" stroke="#eceae4" stroke-opacity="0.1"/>
+    <circle cx="24" cy="22" r="5.5" fill="none" stroke="#5c5b56"/>
+    <circle cx="42" cy="22" r="5.5" fill="none" stroke="#5c5b56"/>
+    <circle cx="60" cy="22" r="5.5" fill="#d4ff3f" fill-opacity="0.85"/>
+    <text x="200" y="27" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" fill="#5c5b56">yashika@portfolio: ~</text>
 
-  <text x="230" y="370" font-family="system-ui, sans-serif" font-size="38" font-weight="700" fill="#06b6d4">200+</text>
-  <text x="230" y="395" font-family="system-ui, sans-serif" font-size="14" fill="#94a3b8">Users Served</text>
-
-  <text x="410" y="370" font-family="system-ui, sans-serif" font-size="38" font-weight="700" fill="#7c3aed">40%</text>
-  <text x="410" y="395" font-family="system-ui, sans-serif" font-size="14" fill="#94a3b8">Faster Loads</text>
-
-  <text x="580" y="370" font-family="system-ui, sans-serif" font-size="38" font-weight="700" fill="#06b6d4">30%</text>
-  <text x="580" y="395" font-family="system-ui, sans-serif" font-size="14" fill="#94a3b8">Faster Delivery</text>
-
-  <!-- Tech tags -->
-  <g font-family="system-ui, sans-serif" font-size="14" fill="#94a3b8">
-    <!-- Tag 1: React.js -->
-    <rect x="80" y="440" width="90" height="30" rx="15" fill="#7c3aed" opacity="0.12"/>
-    <rect x="80" y="440" width="90" height="30" rx="15" fill="none" stroke="#7c3aed" stroke-width="1" opacity="0.3"/>
-    <text x="125" y="460" text-anchor="middle" fill="#a78bfa">React.js</text>
-
-    <!-- Tag 2: Next.js -->
-    <rect x="182" y="440" width="80" height="30" rx="15" fill="#06b6d4" opacity="0.10"/>
-    <rect x="182" y="440" width="80" height="30" rx="15" fill="none" stroke="#06b6d4" stroke-width="1" opacity="0.3"/>
-    <text x="222" y="460" text-anchor="middle" fill="#67e8f9">Next.js</text>
-
-    <!-- Tag 3: Node.js -->
-    <rect x="274" y="440" width="82" height="30" rx="15" fill="#22c55e" opacity="0.10"/>
-    <rect x="274" y="440" width="82" height="30" rx="15" fill="none" stroke="#22c55e" stroke-width="1" opacity="0.3"/>
-    <text x="315" y="460" text-anchor="middle" fill="#86efac">Node.js</text>
-
-    <!-- Tag 4: TypeScript -->
-    <rect x="368" y="440" width="100" height="30" rx="15" fill="#7c3aed" opacity="0.12"/>
-    <rect x="368" y="440" width="100" height="30" rx="15" fill="none" stroke="#7c3aed" stroke-width="1" opacity="0.3"/>
-    <text x="418" y="460" text-anchor="middle" fill="#a78bfa">TypeScript</text>
-
-    <!-- Tag 5: MongoDB -->
-    <rect x="480" y="440" width="94" height="30" rx="15" fill="#22c55e" opacity="0.10"/>
-    <rect x="480" y="440" width="94" height="30" rx="15" fill="none" stroke="#22c55e" stroke-width="1" opacity="0.3"/>
-    <text x="527" y="460" text-anchor="middle" fill="#86efac">MongoDB</text>
-
-    <!-- Tag 6: Redux -->
-    <rect x="586" y="440" width="80" height="30" rx="15" fill="#7c3aed" opacity="0.12"/>
-    <rect x="586" y="440" width="80" height="30" rx="15" fill="none" stroke="#7c3aed" stroke-width="1" opacity="0.3"/>
-    <text x="626" y="460" text-anchor="middle" fill="#a78bfa">Redux</text>
+    <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="15">
+      <text x="24" y="82"><tspan fill="#d4ff3f">~ $</tspan><tspan fill="#eceae4"> whoami</tspan></text>
+      <text x="24" y="108" fill="#eceae4">Yashika Agrawal <tspan fill="#5c5b56">—</tspan> Software Dev</text>
+      <text x="24" y="146"><tspan fill="#d4ff3f">~ $</tspan><tspan fill="#eceae4"> stats</tspan></text>
+      <text x="24" y="172"><tspan fill="#d4ff3f">3 yrs</tspan><tspan fill="#8b8a84" x="104">shipping to prod</tspan></text>
+      <text x="24" y="196"><tspan fill="#d4ff3f">200+</tspan><tspan fill="#8b8a84" x="104">users, 5 hospitals</tspan></text>
+      <text x="24" y="220"><tspan fill="#d4ff3f">40%</tspan><tspan fill="#8b8a84" x="104">faster page loads</tspan></text>
+      <text x="24" y="258"><tspan fill="#d4ff3f">~ $</tspan></text>
+      <rect x="64" y="244" width="9" height="18" fill="#d4ff3f"/>
+    </g>
   </g>
-
-  <!-- URL at bottom -->
-  <text x="80" y="570" font-family="system-ui, sans-serif" font-size="16" fill="#475569">portfolio-frontend-three-inky.vercel.app</text>
-
-  <!-- Right side decorative bracket -->
-  <text x="1080" y="340" font-family="monospace" font-size="220" fill="#7c3aed" opacity="0.04" font-weight="700">{ }</text>
 </svg>

@@ -2,14 +2,15 @@ import { personal } from '../data/resume';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/5 py-8 px-6 text-center">
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-gray-600">
-        <span>© 2025 {personal.name}. All rights reserved.</span>
-        <div className="flex gap-4">
-          <a href={personal.github} target="_blank" rel="noopener noreferrer" className="hover:text-violet-400 transition-colors">GitHub</a>
-          <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-violet-400 transition-colors">LinkedIn</a>
-          <a href={`mailto:${personal.email}`} className="hover:text-violet-400 transition-colors">Email</a>
-        </div>
+    <footer className="border-t border-line px-6 py-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 font-mono text-xs text-dim sm:flex-row">
+        <span>
+          © {new Date().getFullYear()} {personal.name}
+        </span>
+        <span className="hidden md:inline">
+          psst — press <kbd className="rounded border border-line px-1 text-muted">/</kbd> to open the terminal
+        </span>
+        <a href="#hero" className="hover:text-lime">back to top ↑</a>
       </div>
     </footer>
   );
