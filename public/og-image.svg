@@ -54,13 +54,13 @@
   <text x="80" y="230" font-family="system-ui, sans-serif" font-size="72" font-weight="700" fill="url(#nameGrad)" letter-spacing="-2">Yashika Agrawal</text>
 
   <!-- Title -->
-  <text x="80" y="290" font-family="system-ui, sans-serif" font-size="32" font-weight="500" fill="url(#accent)" letter-spacing="0.5">Full Stack Developer (MERN)</text>
+  <text x="80" y="290" font-family="system-ui, sans-serif" font-size="32" font-weight="500" fill="url(#accent)" letter-spacing="0.5">Software Developer</text>
 
   <!-- Divider -->
   <rect x="80" y="318" width="1040" height="1" fill="#ffffff" opacity="0.08"/>
 
   <!-- Stats row -->
-  <text x="80" y="370" font-family="system-ui, sans-serif" font-size="38" font-weight="700" fill="#7c3aed">2+</text>
+  <text x="80" y="370" font-family="system-ui, sans-serif" font-size="38" font-weight="700" fill="#7c3aed">3</text>
   <text x="80" y="395" font-family="system-ui, sans-serif" font-size="14" fill="#94a3b8">Years Exp.</text>
 
   <text x="230" y="370" font-family="system-ui, sans-serif" font-size="38" font-weight="700" fill="#06b6d4">200+</text>

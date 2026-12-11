@@ -1,13 +1,14 @@
 import { skills } from '../data/resume';
 
 const categoryColors = {
+  'Core Engineering': 'from-amber-500 to-orange-600',
+  'Languages': 'from-yellow-400 to-amber-600',
   'Frontend': 'from-violet-500 to-purple-600',
-  'Backend': 'from-blue-500 to-cyan-600',
-  'Database & Caching': 'from-emerald-500 to-teal-600',
-  'Architecture': 'from-amber-500 to-orange-600',
-  'Testing': 'from-pink-500 to-rose-600',
-  'AI & Tools': 'from-indigo-400 to-violet-600',
-  'Build & DevOps': 'from-slate-400 to-gray-600',
+  'Backend & Real-Time': 'from-blue-500 to-cyan-600',
+  'AI & LLMs': 'from-indigo-400 to-violet-600',
+  'Data & Cloud': 'from-emerald-500 to-teal-600',
+  'Testing & DevOps': 'from-pink-500 to-rose-600',
+  'Ways of Working': 'from-slate-400 to-gray-600',
 };
 
 export default function Skills() {

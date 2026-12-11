@@ -1,58 +1,61 @@
 export const personal = {
   name: 'Yashika Agrawal',
-  title: 'Full Stack Developer',
+  title: 'Software Developer',
   email: 'yashikaagr12@gmail.com',
   phone: '+91-8938932161',
   linkedin: 'https://linkedin.com/in/yashika-agrawal',
   github: 'https://github.com/1204yashika',
   summary:
-    'Full Stack Developer (MERN) with 2+ years of experience designing and shipping end-to-end web applications using React.js, Next.js, Node.js, Express.js, and MongoDB. Equally strong across frontend and backend — building responsive React/Next.js UIs and design systems alongside REST APIs, JWT authentication, RBAC, WebSocket real-time features, and event-driven background workers serving 200+ users across 5 hospitals. Reduced page load time by 40% and cut delivery time by 30% using AI-assisted development (Claude Code, GitHub Copilot). Experienced in Agile/Scrum with CI/CD delivery practices.',
+    'Software Developer with 3 years of experience owning features end to end — from understanding the problem and designing the solution to building, testing, releasing, and improving it. Strong in system design, clean architecture, problem solving, and debugging; picks the right tool for each problem and learns new languages and frameworks fast. Built a healthcare platform serving 200+ users across 5 hospitals, including LLM-powered AI agents with tool calling, guardrails, and AI voice calls, designed with HIPAA compliance in mind. Cut page load time by 40% and delivery time by 30% with AI-assisted development.',
 };
 
 export const skills = [
   {
+    category: 'Core Engineering',
+    items: ['System Design', 'Data Structures & Algorithms', 'Object-Oriented Programming', 'Layered & Event-Driven Architecture', 'REST API Design', 'Data Modeling', 'Debugging', 'Code Reviews'],
+  },
+  {
+    category: 'Languages',
+    items: ['JavaScript (ES6+)', 'TypeScript', 'Python (basic)', 'HTML5', 'CSS3'],
+  },
+  {
     category: 'Frontend',
-    items: ['React.js', 'Next.js (App Router, SSR/SSG/ISR)', 'TypeScript', 'JavaScript (ES6+)', 'Redux Toolkit + RTK Query', 'Zustand', 'Chakra UI', 'Tailwind CSS', 'Storybook', 'Responsive UI', 'UI Design Systems'],
+    items: ['React.js', 'Next.js (SSR/SSG/ISR)', 'Redux Toolkit + RTK Query', 'Zustand', 'Tailwind CSS', 'Chakra UI', 'Storybook', 'Accessibility (a11y)'],
   },
   {
-    category: 'Backend',
-    items: ['Node.js', 'Express.js', 'RESTful API Design', 'JWT Auth & Refresh Tokens', 'Role-Based Access Control (RBAC)', 'WebSockets (Socket.io)', 'BullMQ Queues', 'Cron Jobs', 'Background Workers', 'Rate Limiting'],
+    category: 'Backend & Real-Time',
+    items: ['Node.js', 'Express.js', 'JWT & Refresh Tokens', 'RBAC', 'WebSockets (Socket.io)', 'BullMQ Queues', 'Cron Jobs', 'Rate Limiting'],
   },
   {
-    category: 'Database & Caching',
-    items: ['MongoDB (Schema Design, Aggregation Pipelines)', 'Redis (Upstash)', 'Data Modeling', 'Caching & Invalidation'],
+    category: 'AI & LLMs',
+    items: ['AI Agents (Tool / Function Calling, Guardrails, Knowledge Base)', 'OpenAI GPT', 'Retell AI (Voice)', 'Prompt Engineering', 'Gmail / Drive / Zoom APIs'],
   },
   {
-    category: 'Architecture',
-    items: ['Layered Architecture (Route → Controller → Service → Repository)', 'Event-Driven Design', 'BFF Pattern', 'Cursor-Based Pagination', 'AWS S3 (Presigned URLs)'],
+    category: 'Data & Cloud',
+    items: ['MongoDB (Aggregation Pipelines)', 'Redis (Upstash)', 'Caching', 'AWS S3', 'Vercel', 'Railway'],
   },
   {
-    category: 'Testing',
-    items: ['Jest', 'React Testing Library (RTL)', 'Vitest', 'Playwright (E2E)', 'MSW', 'Unit & Integration Testing'],
+    category: 'Testing & DevOps',
+    items: ['Unit & Integration Testing', 'Jest', 'React Testing Library', 'Vitest', 'Playwright (E2E)', 'MSW', 'Git', 'GitHub Actions (CI/CD)', 'Postman'],
   },
   {
-    category: 'AI & Tools',
-    items: ['Claude Code (Anthropic)', 'GitHub Copilot', 'Prompt Engineering', 'Postman', 'Swagger / OpenAPI', 'Pino Logging'],
-  },
-  {
-    category: 'Build & DevOps',
-    items: ['Vite', 'Webpack', 'Git', 'GitHub', 'GitHub Actions (CI/CD)', 'Vercel', 'Railway', 'Agile/Scrum', 'Code Reviews'],
+    category: 'Ways of Working',
+    items: ['Agile/Scrum', 'HIPAA-Aware Development', 'AI-Assisted Development (Claude Code, GitHub Copilot)'],
   },
 ];
 
 export const experience = [
   {
-    role: 'Full Stack Developer',
+    role: 'Associate Software Developer',
     company: 'Unthinkable Solutions',
     location: 'India',
     period: 'Jan 2024 – Present',
     bullets: [
-      'Designed and built end-to-end features across a React.js frontend and Node.js / Express.js backend; delivered a platform now serving 200+ users across 5 hospitals in Agile/Scrum sprints.',
-      'Engineered JWT-based authentication and Role-Based Access Control (RBAC) for multi-role access (admins, doctors, staff) with secure session and permission management.',
-      'Built RESTful APIs from design to deployment covering CRUD, business logic, and data validation; integrated WebSockets for real-time status updates across the platform.',
-      'Wrote MongoDB aggregation pipelines and scripts to auto-generate Excel reports; contributed to data modeling and schema design across key collections.',
-      'Optimized React.js frontend performance by 40% using useMemo, useCallback, React.memo, lazy loading, and code-splitting; built and maintained a UI Design System with Chakra UI and Storybook, with Jest/RTL test coverage.',
-      'Used Claude Code and GitHub Copilot for AI-assisted development, reducing delivery time by 30% through faster scaffolding, debugging, and code review; contributed to CI/CD pipelines with GitHub Actions.',
+      'Owned features end to end — requirements, design, UI, APIs, database, testing, and release — for a healthcare platform serving 200+ users across 5 hospitals, working with Product and Design in Agile/Scrum sprints.',
+      'Designed and built the platform’s AI agent (OpenAI GPT) from scratch — a chat agent with Gmail, Google Drive, and Zoom tools and AI voice calls to patients — keeping HIPAA compliance in mind.',
+      'Designed and built secure JWT + RBAC access for admins, doctors, and staff, REST APIs, WebSocket real-time updates, and MongoDB aggregation pipelines for automated Excel reports.',
+      'Found and fixed performance bottlenecks, cutting page load time by 40%; built a reusable UI Design System with Storybook and unit tests (Jest/RTL).',
+      'Used Claude Code and GitHub Copilot for AI-assisted development, reducing delivery time by 30%; shipped changes through CI/CD pipelines with GitHub Actions.',
     ],
   },
 ];
@@ -61,35 +64,35 @@ export const projects = [
   {
     title: 'Healthcare Management System',
     type: 'Company Project',
-    description: 'MERN Full Stack Platform',
+    description: 'Product Development & AI Integration',
     liveUrl: null,
     bullets: [
-      'Built a MERN stack healthcare platform for 200+ users across 5 hospitals with patient dashboards, appointment scheduling, and JWT + RBAC for admins, doctors, and staff.',
-      'Architected backend APIs and MongoDB schemas end-to-end; achieved 40% faster page loads via React optimizations and real-time updates via WebSockets and cron-based automation.',
+      'Built a healthcare platform for 200+ users across 5 hospitals with patient dashboards, appointment scheduling, RBAC, real-time WebSocket updates, and cron-based report automation.',
+      'Built an in-app AI agent as a reusable class with a pluggable knowledge base, tools (function calling), and guardrails; tools connect to Gmail, Google Drive, and Zoom, built with HIPAA compliance in mind.',
+      'Added AI voice calls: an admin asks the chat agent to call a patient, and Retell AI places the call.',
     ],
-    tags: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'WebSockets', 'JWT', 'RBAC'],
+    tags: ['React.js', 'Node.js', 'MongoDB', 'OpenAI GPT', 'AI Agents', 'Retell AI', 'WebSockets', 'RBAC'],
   },
   {
     title: 'NotifyFlow',
     type: 'Full Stack',
-    description: 'Task Management & Notification Platform',
+    description: 'Backend System Design: Queues, Caching & Real-Time',
     liveUrl: 'https://notify-flow-pi.vercel.app',
     githubUrl: 'https://github.com/1204yashika/NotifyFlow',
     bullets: [
-      'Architected a production-grade backend with Node.js, TypeScript, Express, MongoDB, Redis (Upstash), Socket.io, and BullMQ in a layered Route → Controller → Service → Repository pattern.',
-      'Implemented JWT auth with refresh tokens, RBAC, cursor-based pagination, Redis caching, rate limiting, BullMQ email queues, and S3 presigned uploads. Deployed backend on Railway and React + RTK Query frontend on Vercel via CI/CD.',
+      'Designed a layered Route → Controller → Service → Repository backend in Node.js + TypeScript with JWT refresh tokens, RBAC, cursor-based pagination, Redis caching, rate limiting, BullMQ email queues, and S3 presigned uploads.',
+      'Added a React + RTK Query Kanban board with optimistic UI and live WebSocket updates; covered it with unit, integration, and E2E tests (Vitest, MSW, Playwright) and shipped via GitHub Actions.',
     ],
-    tags: ['React.js', 'Node.js', 'TypeScript', 'MongoDB', 'Redis', 'Socket.io', 'BullMQ', 'Playwright'],
+    tags: ['Node.js', 'TypeScript', 'React.js', 'RTK Query', 'Redis', 'BullMQ', 'Socket.io', 'Playwright'],
   },
   {
     title: 'NextCart',
     type: 'Frontend',
-    description: 'Next.js E-Commerce Storefront',
+    description: 'Web Performance & Rendering Strategy',
     liveUrl: 'https://next-cart-delta.vercel.app/',
     githubUrl: 'https://github.com/1204yashika/nextCart',
     bullets: [
-      'Built a production-grade storefront with Next.js 16 App Router using deliberate per-route rendering — ISR (homepage, product details), SSR (search), and CSR (cart) — with typed Route Handlers (BFF).',
-      'Implemented all four Next.js caching layers, tag-based revalidation, and Zustand cart state with hydration-safe persistence.',
+      'Built a Next.js 16 storefront choosing the right rendering per page (ISR/SSR/CSR), with typed Route Handlers (BFF), all four Next.js caching layers, tag-based revalidation, and Zustand cart state.',
     ],
     tags: ['Next.js 16', 'TypeScript', 'App Router', 'ISR/SSR/CSR', 'Zustand', 'Tailwind CSS'],
   },
